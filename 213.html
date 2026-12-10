@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metro-плитка Windows 8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a2e;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            color: #fff;
+            overflow-x: auto;
+            overflow-y: hidden;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        /* Горизонтальная прокрутка: панель шире экрана */
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: max-content;
+            max-width: 100%;
+            padding: 20px;
+        }
+
+        /* Группа плиток одного цвета */
+        .group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-content: flex-start;
+        }
+
+        /* Базовая плитка 1×1 */
+        .tile {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            padding: 10px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+            border: 2px solid transparent;
+        }
+
+        .tile:hover {
+            transform: scale(0.97);
+            filter: brightness(1.15);
+            border-color: #fff;
+        }
+
+        /* Широкая плитка 2×1 */
+        .tile--wide {
+            width: 252px; /* 120 + 120 + 12 */
+        }
+
+        /* Большая плитка 2×2 */
+        .tile--big {
+            width: 252px;
+            height: 252px;
+        }
+
+        /* Цвета в Metro-стиле */
+        .tile--green  { background: #1BAD58; }
+        .tile--blue   { background: #2E5BFF; }
+        .tile--orange { background: #F2762E; }
+        .tile--red    { background: #E81123; }
+        .tile--purple { background: #A24BFF; }
+        .tile--teal   { background: #00B7C3; }
+        .tile--yellow { background: #FFB900; color: #1a1a2e; }
+        .tile--gray   { background: #4A4A5A; }
+
+        /* Подписи «Пуск» и «User» */
+        .tile--start {
+            background: #2E5BFF;
+            font-size: 22px;
+            font-weight: 700;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tile--user {
+            background: #4A4A5A;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        /* Заголовок раздела */
+        .section-title {
+            width: 100%;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            padding: 4px 0 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+
+        <!-- Левая колонка: Пуск и User -->
+        <div class="group" style="flex-direction: column; gap: 12px;">
+            <div class="tile tile--start tile--wide">Пуск</div>
+            <div class="tile tile--user tile--wide">User</div>
+        </div>
+
+        <!-- Группа 1: зелёные плитки -->
+        <div class="group" style="max-width: 516px;">
+            <div class="section-title">Почта и связь</div>
+            <div class="tile tile--green tile--big">Почта</div>
+            <div class="tile tile--green">Календарь</div>
+            <div class="tile tile--green">Люди</div>
+            <div class="tile tile--green tile--wide">Сообщения</div>
+            <div class="tile tile--green">Скайп</div>
+            <div class="tile tile--green tile--wide">Новости</div>
+            <div class="tile tile--green">Погода</div>
+        </div>
+
+        <!-- Группа 2: синие плитки -->
+        <div class="group" style="max-width: 384px;">
+            <div class="section-title">Работа</div>
+            <div class="tile tile--blue tile--wide">Проводник</div>
+            <div class="tile tile--blue">Word</div>
+            <div class="tile tile--blue">Excel</div>
+            <div class="tile tile--blue tile--big">PowerPoint</div>
+            <div class="tile tile--blue">OneNote</div>
+            <div class="tile tile--blue tile--wide">Блокнот</div>
+        </div>
+
+        <!-- Группа 3: оранжевые и красные плитки -->
+        <div class="group" style="max-width: 384px;">
+            <div class="section-title">Развлечения</div>
+            <div class="tile tile--orange tile--wide">Музыка</div>
+            <div class="tile tile--orange">Видео</div>
+            <div class="tile tile--red tile--big">Игры</div>
+            <div class="tile tile--red">Магазин</div>
+            <div class="tile tile--orange">Фото</div>
+            <div class="tile tile--orange tile--wide">Камера</div>
+        </div>
+
+        <!-- Группа 4: фиолетовые и бирюзовые плитки -->
+        <div class="group" style="max-width: 384px;">
+            <div class="section-title">Система</div>
+            <div class="tile tile--purple tile--wide">Параметры</div>
+            <div class="tile tile--purple">Поиск</div>
+            <div class="tile tile--teal tile--big">Карты</div>
+            <div class="tile tile--teal">Помощь</div>
+            <div class="tile tile--purple tile--wide">Обновление</div>
+            <div class="tile tile--teal">Корзина</div>
+        </div>
+
+        <!-- Группа 5: жёлтые и серые плитки -->
+        <div class="group" style="max-width: 252px;">
+            <div class="section-title">Прочее</div>
+            <div class="tile tile--yellow tile--wide">Заметки</div>
+            <div class="tile tile--gray">Калькулятор</div>
+            <div class="tile tile--gray">Часы</div>
+            <div class="tile tile--yellow">Погода</div>
+            <div class="tile tile--gray tile--wide">Терминал</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
